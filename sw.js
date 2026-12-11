@@ -1,5 +1,5 @@
 // Kerangka aplikasi disimpan agar tetap terbuka tanpa sinyal. Hasil pindaian tidak pernah dikirim ke mana pun.
-const PREFIX = 'pindai-spj-', C = PREFIX + 'v1';
+const PREFIX = 'pindai-spj-', C = PREFIX + 'v2';
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const SCOPE = new URL('./', self.registration.scope).pathname;
 const okToCache = r => r && r.status === 200 && !r.redirected && r.type === 'basic';
@@ -24,8 +24,8 @@ self.addEventListener('fetch', e => {
   const rel = u.pathname.slice(SCOPE.length);
   const isDoc = nav && (rel === '' || rel === 'index.html');
   const key = isDoc ? './' : req;   // satu entri kanonik untuk halaman aplikasi
-  // Jaringan dulu, dibatasi 4 dtk termasuk isi respons (sinyal "ada tapi macet" tidak bikin layar putih)
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 4000);
+  // Jaringan dulu, dibatasi 2,5 dtk termasuk isi respons (sinyal "ada tapi macet" tidak bikin layar putih)
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 2500);
   let saving = null;
   const net = (async () => {
     try {
